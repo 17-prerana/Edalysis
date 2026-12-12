@@ -4,9 +4,7 @@
     "backend": {
       "root": "backend",
       "framework": "fastapi",
-      "buildCommand": "pip install -r requirements.txt",
-      "devCommand": "uvicorn app.main:app --reload --port 8000",
-      "installCommand": "pip install -r requirements.txt"
+      "devCommand": "uvicorn app.main:app --reload --port 8000"
     },
     "frontend": {
       "root": "frontend",
