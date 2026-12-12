@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Temporary uploaded datasets & generated reports
+backend/tmp_storage/
+*.pdf
+!docs/*.pdf
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/

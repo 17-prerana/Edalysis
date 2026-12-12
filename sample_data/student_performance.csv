@@ -1,0 +1,35 @@
+student_id,name,gender,age,study_hours_per_week,attendance_pct,math_score,reading_score,writing_score,parent_education,test_prep
+S001,Alice Johnson,Female,18,14.5,95.0,88,91,90,Bachelor's,completed
+S002,Bob Smith,male,19,8.0,82.5,72,68,70,High School,none
+S003,Charlie Lee,M,18,12.0,91.0,84,79,81,Master's,completed
+S004,Diana Prince,female,18,16.0,98.0,95,94,96,Master's,completed
+S005,Ethan Hunt,Male,20,6.5,74.0,61,58,60,Some College,none
+S006,Fiona Gallagher,F,19,11.0,88.0,78,83,80,Associate's,none
+S007,George Miller,Male,18,15.0,93.5,89,85,84,Bachelor's,completed
+S008,Hannah Baker,Female,19,,86.0,74,80,79,High School,none
+S009,Ian Wright,Male,18,9.5,89.0,76,72,74,Some College,completed
+S010,Julia Roberts,Female,19,18.0,99.0,97,96,98,Master's,completed
+S010,Julia Roberts,Female,19,18.0,99.0,97,96,98,Master's,completed
+S011,Kevin Hart,Male,21,4.0,65.0,52,55,51,High School,none
+S012,Laura Croft,Female,18,13.5,92.0,86,88,87,Bachelor's,completed
+S013,Mike Tyson,Male,19,7.0,78.0,65,61,63,High School,none
+S014,Nina Simone,Female,18,14.0,94.0,,89,91,Associate's,completed
+S015,Oscar Wilde,Male,20,10.5,87.5,79,84,86,Bachelor's,none
+S016,Paula Abdul,female,19,12.5,90.0,82,85,84,Some College,completed
+S017,Quentin Tarantino,Male,18,45.0,91.0,87,90,92,Master's,none
+S018,Rachel Green,Female,19,9.0,84.0,73,77,76,Associate's,none
+S019,Steve Rogers,Male,18,15.5,96.0,90,87,88,Bachelor's,completed
+S020,Tina Turner,Female,19,11.5,89.5,81,84,83,Some College,completed
+S021,Umar Khan,Male,18,13.0,91.5,85,80,79,Bachelor's,none
+S022,Vera Wang,Female,19,17.0,97.5,94,93,95,Master's,completed
+S023,Will Smith,male,20,7.5,80.0,68,70,69,High School,none
+S024,Xena Warrior,Female,18,14.0,93.0,88,86,85,Bachelor's,completed
+S025,Yara Shahidi,Female,19,16.5,,92,95,94,Master's,completed
+S026,Zack Snyder,Male,18,8.5,83.0,71,69,70,Some College,none
+S027,Amy Adams,Female,19,12.0,90.5,83,86,85,Associate's,completed
+S028,Ben Affleck,Male,20,6.0,75.0,63,60,62,High School,none
+S029,Clara Oswald,Female,18,15.0,95.5,91,92,93,Bachelor's,completed
+S030,David Tennant,Male,19,11.0,88.5,80,82,81,Master's,none
+S030,David Tennant,Male,19,11.0,88.5,80,82,81,Master's,none
+S031,Emma Stone,Female,18,13.5,92.5,86,89,88,Bachelor's,completed
+S032,Frank Ocean,Male,19,10.0,85.0,77,79,80,Some College,none
