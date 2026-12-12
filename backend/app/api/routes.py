@@ -339,7 +339,7 @@ def create_report(
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="{base_name}_edaninja_report.pdf"'
+            "Content-Disposition": f'attachment; filename="{base_name}_edalysis_report.pdf"'
         },
     )
 

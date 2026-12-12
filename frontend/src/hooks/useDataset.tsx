@@ -30,7 +30,7 @@ interface DatasetContextValue {
 }
 
 const DatasetContext = createContext<DatasetContextValue | undefined>(undefined);
-const DATASET_STORAGE_KEY = 'edaninja_dataset_id';
+const DATASET_STORAGE_KEY = 'edalysis_dataset_id';
 
 export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [datasetId, setDatasetId] = useState<string | null>(() =>

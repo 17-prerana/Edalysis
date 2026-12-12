@@ -11,7 +11,7 @@ def setup_logging(debug: bool = True) -> logging.Logger:
         format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
         handlers=[logging.StreamHandler(sys.stdout)],
     )
-    return logging.getLogger("edaninja")
+    return logging.getLogger("edalysis")
 
 
 logger = setup_logging()

@@ -39,20 +39,20 @@ export const WorkspaceLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090b10] text-slate-100 flex">
+    <div className="min-h-screen bg-[#f7f6f2] text-stone-900 flex">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#0d1017] border-r border-[#232a3b] flex flex-col transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#f2f1ec] border-r border-[#e4e2dc] flex flex-col transition-transform lg:static lg:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-[#232a3b]">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#e4e2dc]">
           <Link to="/">
-            <Logo size={26} />
+            <Logo />
           </Link>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden p-1 text-slate-400 hover:text-slate-200"
+            className="lg:hidden p-1 text-stone-600 hover:text-stone-800"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -60,16 +60,16 @@ export const WorkspaceLayout: React.FC = () => {
         </div>
 
         {/* Active Dataset Status */}
-        <div className="p-4 border-b border-[#232a3b]">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="p-4 border-b border-[#e4e2dc]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-2">
             Active Dataset
           </p>
           {overview ? (
-            <div className="p-3 rounded-lg bg-[#11151f] border border-[#232a3b] space-y-1.5">
-              <p className="text-sm font-medium text-slate-100 truncate" title={overview.filename}>
+            <div className="p-3 rounded-lg bg-[#ffffff] border border-[#e4e2dc] space-y-1.5">
+              <p className="text-sm font-medium text-stone-900 truncate" title={overview.filename}>
                 {overview.filename}
               </p>
-              <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
+              <div className="flex items-center justify-between text-xs text-stone-600 font-mono">
                 <span>{overview.total_rows.toLocaleString()} rows</span>
                 <span>{overview.total_columns} cols</span>
               </div>
@@ -81,7 +81,7 @@ export const WorkspaceLayout: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="p-3 rounded-lg bg-[#11151f] border border-dashed border-[#232a3b] text-xs text-slate-400">
+            <div className="p-3 rounded-lg bg-[#ffffff] border border-dashed border-[#e4e2dc] text-xs text-stone-600">
               No dataset loaded
             </div>
           )}
@@ -119,7 +119,7 @@ export const WorkspaceLayout: React.FC = () => {
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-[#161b26] border border-transparent'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-[#f4f3ef] border border-transparent'
                 }`
               }
             >
@@ -129,23 +129,23 @@ export const WorkspaceLayout: React.FC = () => {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-[#232a3b] text-[11px] text-slate-500">
-          EDANinja • Master your data.
+        <div className="p-4 border-t border-[#e4e2dc] text-[11px] text-stone-500">
+          Edalysis · CSV analysis workspace
         </div>
       </aside>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar for mobile */}
-        <header className="lg:hidden h-14 px-4 border-b border-[#232a3b] bg-[#0d1017] flex items-center justify-between">
+        <header className="lg:hidden h-14 px-4 border-b border-[#e4e2dc] bg-[#f2f1ec] flex items-center justify-between">
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="p-1.5 rounded-lg text-slate-300 hover:bg-[#161b26]"
+            className="p-1.5 rounded-lg text-stone-700 hover:bg-[#f4f3ef]"
             aria-label="Open navigation"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <Logo size={24} />
+          <Logo />
           <button onClick={() => setShowUploadModal(true)} className="btn-primary text-xs py-1.5 px-2.5">
             Upload
           </button>

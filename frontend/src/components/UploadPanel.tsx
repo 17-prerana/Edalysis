@@ -52,15 +52,15 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({ onSuccess, onClose, co
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">Upload CSV Dataset</h2>
-          <p className="text-sm text-slate-400">
+          <h2 className="text-lg font-semibold text-stone-900">Upload CSV Dataset</h2>
+          <p className="text-sm text-stone-600">
             Supports UTF-8 & alternative encodings, auto-detected delimiters, up to 50 MB.
           </p>
         </div>
         {onClose && (
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#1e2536]"
+            className="p-1.5 rounded-lg text-stone-600 hover:text-stone-800 hover:bg-[#1e2536]"
             aria-label="Close upload dialog"
           >
             <X className="w-5 h-5" />
@@ -91,7 +91,7 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({ onSuccess, onClose, co
         className={`cursor-pointer border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
           dragActive
             ? 'border-blue-500 bg-blue-500/10'
-            : 'border-[#232a3b] hover:border-blue-500/60 bg-[#0d1017]'
+            : 'border-[#e4e2dc] hover:border-blue-500/60 bg-[#f2f1ec]'
         }`}
       >
         <input
@@ -107,7 +107,7 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({ onSuccess, onClose, co
         {loading ? (
           <div className="flex flex-col items-center gap-3">
             <Loader2 className="w-9 h-9 text-blue-400 animate-spin" />
-            <p className="text-sm font-medium text-slate-200">
+            <p className="text-sm font-medium text-stone-800">
               {uploadProgress > 0 && uploadProgress < 100
                 ? `Uploading... ${uploadProgress}%`
                 : 'Profiling dataset...'}
@@ -119,10 +119,10 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({ onSuccess, onClose, co
               <Upload className="w-6 h-6 text-blue-400" />
             </div>
             <div>
-              <p className="text-sm font-medium text-slate-200">
+              <p className="text-sm font-medium text-stone-800">
                 Drag and drop your CSV file here, or <span className="text-blue-400">browse</span>
               </p>
-              <p className="text-xs text-slate-500 mt-1">CSV files only • Max 50 MB</p>
+              <p className="text-xs text-stone-500 mt-1">CSV files only • Max 50 MB</p>
             </div>
           </div>
         )}
@@ -130,7 +130,7 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({ onSuccess, onClose, co
 
       {!compact && samples.length > 0 && (
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-600">
             <Sparkles className="w-3.5 h-3.5 text-violet-400" />
             <span>Try Sample Dataset</span>
           </div>
@@ -140,15 +140,15 @@ export const UploadPanel: React.FC<UploadPanelProps> = ({ onSuccess, onClose, co
                 key={s.id}
                 disabled={loading}
                 onClick={() => handleSample(s.id)}
-                className="text-left p-3.5 rounded-xl bg-[#161b26] hover:bg-[#1c2333] border border-[#232a3b] hover:border-blue-500/40 transition-all group"
+                className="text-left p-3.5 rounded-xl bg-[#f4f3ef] hover:bg-[#1c2333] border border-[#e4e2dc] hover:border-blue-500/40 transition-all group"
               >
                 <div className="flex items-center gap-2 mb-1.5">
                   <FileSpreadsheet className="w-4 h-4 text-blue-400 shrink-0" />
-                  <span className="text-sm font-medium text-slate-100 group-hover:text-blue-300 truncate">
+                  <span className="text-sm font-medium text-stone-900 group-hover:text-blue-300 truncate">
                     {s.name}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 line-clamp-2">{s.description}</p>
+                <p className="text-xs text-stone-600 line-clamp-2">{s.description}</p>
               </button>
             ))}
           </div>

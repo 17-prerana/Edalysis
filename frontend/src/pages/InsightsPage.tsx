@@ -45,8 +45,8 @@ export const InsightsPage: React.FC = () => {
       {/* Header with tab switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-100">Automated Insights</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-xl font-semibold text-stone-900">Automated Insights</h1>
+          <p className="text-sm text-stone-600">
             Deterministic statistical findings + AI-powered interpretation.
           </p>
         </div>
@@ -56,7 +56,7 @@ export const InsightsPage: React.FC = () => {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               aiTab === 'deterministic'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[#11151f] text-slate-400 hover:text-slate-200 border border-[#232a3b]'
+                : 'bg-[#ffffff] text-stone-600 hover:text-stone-800 border border-[#e4e2dc]'
             }`}
           >
             Statistical
@@ -66,7 +66,7 @@ export const InsightsPage: React.FC = () => {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
               aiTab === 'ai'
                 ? 'bg-blue-600 text-white'
-                : 'bg-[#11151f] text-slate-400 hover:text-slate-200 border border-[#232a3b]'
+                : 'bg-[#ffffff] text-stone-600 hover:text-stone-800 border border-[#e4e2dc]'
             }`}
           >
             <Sparkles className="w-3 h-3" /> AI (Gemini)
@@ -85,7 +85,7 @@ export const InsightsPage: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs capitalize transition-colors ${
                   severityFilter === sev
                     ? 'bg-blue-600 text-white'
-                    : 'bg-[#11151f] text-slate-400 hover:text-slate-200 border border-[#232a3b]'
+                    : 'bg-[#ffffff] text-stone-600 hover:text-stone-800 border border-[#e4e2dc]'
                 }`}
               >
                 {sev}
@@ -94,8 +94,8 @@ export const InsightsPage: React.FC = () => {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="panel-card p-10 text-center text-slate-400 text-sm">
-              <Lightbulb className="w-8 h-8 mx-auto mb-2 text-slate-500" />
+            <div className="panel-card p-10 text-center text-stone-600 text-sm">
+              <Lightbulb className="w-8 h-8 mx-auto mb-2 text-stone-500" />
               No insights matching the selected filter.
             </div>
           ) : (
@@ -107,31 +107,31 @@ export const InsightsPage: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <Icon className="w-4 h-4 text-blue-400 shrink-0" />
-                        <h3 className="text-sm font-semibold text-slate-100">{ins.title}</h3>
+                        <h3 className="text-sm font-semibold text-stone-900">{ins.title}</h3>
                       </div>
                       <span className={`text-[11px] uppercase px-2 py-0.5 rounded border ${badgeStyle(ins.severity)}`}>
                         {ins.severity}
                       </span>
                     </div>
 
-                    <p className="text-sm text-slate-300 leading-relaxed">{ins.explanation}</p>
+                    <p className="text-sm text-stone-700 leading-relaxed">{ins.explanation}</p>
 
                     <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="px-2 py-0.5 rounded bg-[#0d1017] border border-[#232a3b] font-mono text-blue-300">
+                      <span className="px-2 py-0.5 rounded bg-[#f2f1ec] border border-[#e4e2dc] font-mono text-blue-300">
                         {ins.supporting_value}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-[#0d1017] border border-[#232a3b] text-slate-400">
+                      <span className="px-2 py-0.5 rounded bg-[#f2f1ec] border border-[#e4e2dc] text-stone-600">
                         {ins.category}
                       </span>
                       {ins.columns.slice(0, 3).map((c) => (
-                        <span key={c} className="px-2 py-0.5 rounded bg-[#161b26] font-mono text-slate-300">
+                        <span key={c} className="px-2 py-0.5 rounded bg-[#f4f3ef] font-mono text-stone-700">
                           {c}
                         </span>
                       ))}
                     </div>
 
-                    <div className="pt-2 border-t border-[#232a3b] text-xs text-slate-400">
-                      <strong className="text-slate-300">Recommendation:</strong> {ins.recommendation}
+                    <div className="pt-2 border-t border-[#e4e2dc] text-xs text-stone-600">
+                      <strong className="text-stone-700">Recommendation:</strong> {ins.recommendation}
                     </div>
                   </div>
                 );
@@ -146,10 +146,10 @@ export const InsightsPage: React.FC = () => {
         <>
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <h2 className="text-sm font-semibold text-stone-700 uppercase tracking-wider mb-1">
                 AI-Powered Insights
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-stone-500">
                 Generated by Google Gemini. Requires GEMINI_API_KEY on the backend.
               </p>
             </div>
@@ -158,7 +158,7 @@ export const InsightsPage: React.FC = () => {
               disabled={aiInsightsLoading}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
                 aiInsightsLoading
-                  ? 'bg-[#232a3b] text-slate-500 cursor-not-allowed'
+                  ? 'bg-[#e4e2dc] text-stone-500 cursor-not-allowed'
                   : 'bg-blue-600 text-white hover:bg-blue-500'
               }`}
             >
@@ -172,8 +172,8 @@ export const InsightsPage: React.FC = () => {
           </div>
 
           {!aiInsights && !aiInsightsLoading && (
-            <div className="panel-card p-8 text-center text-slate-400 text-sm">
-              <Bot className="w-8 h-8 mx-auto mb-2 text-slate-500" />
+            <div className="panel-card p-8 text-center text-stone-600 text-sm">
+              <Bot className="w-8 h-8 mx-auto mb-2 text-stone-500" />
               <p>No AI insights yet.</p>
               <button
                 onClick={fetchAIInsights}
@@ -185,8 +185,8 @@ export const InsightsPage: React.FC = () => {
           )}
 
           {aiInsightsLoading && (
-            <div className="panel-card p-8 text-center text-slate-400 text-sm">
-              <RefreshCw className="w-6 h-6 mx-auto mb-2 text-slate-500 animate-spin" />
+            <div className="panel-card p-8 text-center text-stone-600 text-sm">
+              <RefreshCw className="w-6 h-6 mx-auto mb-2 text-stone-500 animate-spin" />
               Asking Gemini...
             </div>
           )}
@@ -219,7 +219,7 @@ export const InsightsPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <div className="whitespace-pre-wrap break-words text-sm text-slate-300 leading-relaxed">
+              <div className="whitespace-pre-wrap break-words text-sm text-stone-700 leading-relaxed">
                 {aiInsights.insights}
               </div>
             </div>

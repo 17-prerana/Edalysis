@@ -1,9 +1,6 @@
-# EDANinja
+# Edalysis
 
-**Master your data.**  
-*From raw data to meaningful insights.*
-
-EDANinja is a production-quality, dark-first Exploratory Data Analysis (EDA) and automated CSV data cleaning platform built with **React + TypeScript + Tailwind CSS** on the frontend and **FastAPI + Pandas + SciPy + ReportLab** on the backend. It works completely offline/locally with zero external LLM or paid API dependencies.
+Edalysis is a CSV analysis app built with **React, TypeScript, and Tailwind CSS** on the frontend and **FastAPI, Pandas, and SciPy** on the backend. Core profiling and cleaning run locally. Optional AI insights use Gemini when a backend API key is configured.
 
 ---
 
@@ -27,12 +24,6 @@ EDANinja is a production-quality, dark-first Exploratory Data Analysis (EDA) and
 
 ---
 
-## Screenshots
-
-> Add screenshots of the Landing Page, Overview Dashboard, Data Cleaning Engine, Visualization Studio, and Generated PDF Report in `docs/screenshots/`.
-
----
-
 ## Technology Stack
 
 - **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide React, Recharts, React Router, Axios
@@ -45,7 +36,7 @@ EDANinja is a production-quality, dark-first Exploratory Data Analysis (EDA) and
 ## Architecture & Folder Structure
 
 ```text
-EDANinja/
+Edalysis/
 ├── backend/
 │   ├── app/
 │   │   ├── api/routes.py             # FastAPI REST endpoints
@@ -62,7 +53,7 @@ EDANinja/
 │   │   │   └── report_generator.py   # ReportLab + Matplotlib PDF report generator
 │   │   ├── utils/json_utils.py       # JSON-safe scalar serialization
 │   │   └── main.py                   # FastAPI app, CORS, error handling
-│   ├── tests/test_edaninja.py        # Backend unit & end-to-end workflow tests
+│   ├── tests/test_edalysis.py        # Backend unit & end-to-end workflow tests
 │   ├── pytest.ini
 │   ├── requirements.txt
 │   └── .env.example
@@ -121,7 +112,7 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to 
 
 See `backend/.env.example`:
 
-- `APP_NAME`: Application display name (`EDANinja`)
+- `APP_NAME`: Application display name (`Edalysis`)
 - `APP_ENV`: `development` or `production`
 - `MAX_UPLOAD_SIZE_MB`: Maximum CSV upload size in MB (default `50`)
 - `SESSION_TTL_MINUTES`: Temporary dataset expiry in minutes (default `120`)

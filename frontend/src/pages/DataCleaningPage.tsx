@@ -107,8 +107,8 @@ export const DataCleaningPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-100">Data Cleaning Engine</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-xl font-semibold text-stone-900">Data Cleaning Engine</h1>
+          <p className="text-sm text-stone-600">
             Inspect affected records, apply Pandas transformations, and undo at any time.
           </p>
         </div>
@@ -126,31 +126,31 @@ export const DataCleaningPage: React.FC = () => {
       {comparison && (
         <div className="panel-card p-4 grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
           <div>
-            <span className="text-slate-500 block">Rows (Orig → Curr)</span>
-            <span className="font-mono text-slate-100 font-semibold">
+            <span className="text-stone-500 block">Rows (Orig → Curr)</span>
+            <span className="font-mono text-stone-900 font-semibold">
               {comparison.original_rows} → {comparison.current_rows}
             </span>
           </div>
           <div>
-            <span className="text-slate-500 block">Columns (Orig → Curr)</span>
-            <span className="font-mono text-slate-100 font-semibold">
+            <span className="text-stone-500 block">Columns (Orig → Curr)</span>
+            <span className="font-mono text-stone-900 font-semibold">
               {comparison.original_columns} → {comparison.current_columns}
             </span>
           </div>
           <div>
-            <span className="text-slate-500 block">Missing Cells</span>
-            <span className="font-mono text-slate-100 font-semibold">
+            <span className="text-stone-500 block">Missing Cells</span>
+            <span className="font-mono text-stone-900 font-semibold">
               {comparison.original_missing} → {comparison.current_missing}
             </span>
           </div>
           <div>
-            <span className="text-slate-500 block">Duplicates</span>
-            <span className="font-mono text-slate-100 font-semibold">
+            <span className="text-stone-500 block">Duplicates</span>
+            <span className="font-mono text-stone-900 font-semibold">
               {comparison.original_duplicates} → {comparison.current_duplicates}
             </span>
           </div>
           <div>
-            <span className="text-slate-500 block">Quality Delta</span>
+            <span className="text-stone-500 block">Quality Delta</span>
             <span
               className={`font-mono font-semibold ${
                 comparison.quality_improvement >= 0 ? 'text-emerald-400' : 'text-amber-400'
@@ -178,7 +178,7 @@ export const DataCleaningPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#232a3b] pb-2">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#e4e2dc] pb-2">
         {[
           { id: 'missing', label: 'Missing Values' },
           { id: 'duplicates', label: `Duplicates (${dupInfo?.duplicate_count ?? 0})` },
@@ -196,7 +196,7 @@ export const DataCleaningPage: React.FC = () => {
             className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
               tab === t.id
                 ? 'bg-blue-600 text-white'
-                : 'bg-[#11151f] text-slate-400 hover:text-slate-200 border border-[#232a3b]'
+                : 'bg-[#ffffff] text-stone-600 hover:text-stone-800 border border-[#e4e2dc]'
             }`}
           >
             {t.label}
@@ -210,11 +210,11 @@ export const DataCleaningPage: React.FC = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs text-slate-400 mb-1.5">Strategy</label>
+                <label className="block text-xs text-stone-600 mb-1.5">Strategy</label>
                 <select
                   value={missingOp}
                   onChange={(e) => setMissingOp(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                 >
                   <option value="fill_missing_mean">Fill Numerical with Mean</option>
                   <option value="fill_missing_median">Fill Numerical with Median</option>
@@ -227,11 +227,11 @@ export const DataCleaningPage: React.FC = () => {
 
               {missingOp !== 'drop_missing_columns' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">Target Column</label>
+                  <label className="block text-xs text-stone-600 mb-1.5">Target Column</label>
                   <select
                     value={selectedCol}
                     onChange={(e) => setSelectedCol(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                    className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                   >
                     {columns.map((c) => (
                       <option key={c.name} value={c.name}>
@@ -244,27 +244,27 @@ export const DataCleaningPage: React.FC = () => {
 
               {missingOp === 'fill_missing_custom' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">Custom Value</label>
+                  <label className="block text-xs text-stone-600 mb-1.5">Custom Value</label>
                   <input
                     type="text"
                     value={customVal}
                     onChange={(e) => setCustomVal(e.target.value)}
                     placeholder="Enter fill value..."
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                    className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                   />
                 </div>
               )}
 
               {missingOp === 'drop_missing_columns' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">Missing Threshold (%)</label>
+                  <label className="block text-xs text-stone-600 mb-1.5">Missing Threshold (%)</label>
                   <input
                     type="number"
                     min={1}
                     max={100}
                     value={missingThresh}
                     onChange={(e) => setMissingThresh(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                    className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                   />
                 </div>
               )}
@@ -315,10 +315,10 @@ export const DataCleaningPage: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-medium text-slate-100">
+                <h3 className="text-sm font-medium text-stone-900">
                   Detected Duplicate Rows: {dupInfo?.duplicate_count ?? 0}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-stone-600">
                   Exact row duplicates are preserved until you choose to remove them.
                 </p>
               </div>
@@ -333,9 +333,9 @@ export const DataCleaningPage: React.FC = () => {
             </div>
 
             {dupInfo && dupInfo.preview_rows.length > 0 && (
-              <div className="overflow-x-auto border border-[#232a3b] rounded-lg">
+              <div className="overflow-x-auto border border-[#e4e2dc] rounded-lg">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#0d1017] text-slate-400">
+                  <thead className="bg-[#f2f1ec] text-stone-600">
                     <tr>
                       {Object.keys(dupInfo.preview_rows[0]).map((k) => (
                         <th key={k} className="px-3 py-2 font-medium whitespace-nowrap">
@@ -344,11 +344,11 @@ export const DataCleaningPage: React.FC = () => {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#232a3b]">
+                  <tbody className="divide-y divide-[#e4e2dc]">
                     {dupInfo.preview_rows.slice(0, 15).map((r, i) => (
-                      <tr key={i} className="hover:bg-[#161b26]">
+                      <tr key={i} className="hover:bg-[#f4f3ef]">
                         {Object.keys(r).map((k) => (
-                          <td key={k} className="px-3 py-2 font-mono text-slate-300 whitespace-nowrap">
+                          <td key={k} className="px-3 py-2 font-mono text-stone-700 whitespace-nowrap">
                             {r[k] === null ? 'null' : String(r[k])}
                           </td>
                         ))}
@@ -365,11 +365,11 @@ export const DataCleaningPage: React.FC = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-slate-400 mb-1.5">Column</label>
+                <label className="block text-xs text-stone-600 mb-1.5">Column</label>
                 <select
                   value={selectedCol}
                   onChange={(e) => setSelectedCol(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                 >
                   {columns.map((c) => (
                     <option key={c.name} value={c.name}>
@@ -379,11 +379,11 @@ export const DataCleaningPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1.5">Target Type</label>
+                <label className="block text-xs text-stone-600 mb-1.5">Target Type</label>
                 <select
                   value={targetType}
                   onChange={(e) => setTargetType(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                 >
                   <option value="int">Integer</option>
                   <option value="float">Float</option>
@@ -410,11 +410,11 @@ export const DataCleaningPage: React.FC = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-slate-400 mb-1.5">Numerical Column</label>
+                <label className="block text-xs text-stone-600 mb-1.5">Numerical Column</label>
                 <select
                   value={numCols.some((c) => c.name === selectedCol) ? selectedCol : numCols[0]?.name || ''}
                   onChange={(e) => setSelectedCol(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                 >
                   {numCols.map((c) => (
                     <option key={c.name} value={c.name}>
@@ -424,11 +424,11 @@ export const DataCleaningPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1.5">Outlier Action</label>
+                <label className="block text-xs text-stone-600 mb-1.5">Outlier Action</label>
                 <select
                   value={outlierOp}
                   onChange={(e) => setOutlierOp(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                 >
                   <option value="cap_outliers_iqr">Cap Outliers (IQR Winsorization)</option>
                   <option value="remove_outliers_iqr">Remove Outlier Rows (IQR 1.5x)</option>
@@ -477,11 +477,11 @@ export const DataCleaningPage: React.FC = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs text-slate-400 mb-1.5">Operation</label>
+                <label className="block text-xs text-stone-600 mb-1.5">Operation</label>
                 <select
                   value={colOp}
                   onChange={(e) => setColOp(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                 >
                   <option value="trim_whitespace">Trim Leading/Trailing Whitespace</option>
                   <option value="normalize_text_case">Normalize Text Case</option>
@@ -494,11 +494,11 @@ export const DataCleaningPage: React.FC = () => {
 
               {colOp !== 'standardize_column_names' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">Column</label>
+                  <label className="block text-xs text-stone-600 mb-1.5">Column</label>
                   <select
                     value={selectedCol}
                     onChange={(e) => setSelectedCol(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                    className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                   >
                     {columns.map((c) => (
                       <option key={c.name} value={c.name}>
@@ -511,11 +511,11 @@ export const DataCleaningPage: React.FC = () => {
 
               {colOp === 'normalize_text_case' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">Target Case</label>
+                  <label className="block text-xs text-stone-600 mb-1.5">Target Case</label>
                   <select
                     value={textCase}
                     onChange={(e) => setTextCase(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                    className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                   >
                     <option value="title">Title Case</option>
                     <option value="lower">lowercase</option>
@@ -526,13 +526,13 @@ export const DataCleaningPage: React.FC = () => {
 
               {colOp === 'rename_column' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">New Column Name</label>
+                  <label className="block text-xs text-stone-600 mb-1.5">New Column Name</label>
                   <input
                     type="text"
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="new_column_name"
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                    className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                   />
                 </div>
               )}
@@ -540,23 +540,23 @@ export const DataCleaningPage: React.FC = () => {
               {colOp === 'replace_value' && (
                 <>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1.5">Find Value</label>
+                    <label className="block text-xs text-stone-600 mb-1.5">Find Value</label>
                     <input
                       type="text"
                       value={oldValue}
                       onChange={(e) => setOldValue(e.target.value)}
                       placeholder="Old value..."
-                      className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                      className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1.5">Replace With</label>
+                    <label className="block text-xs text-stone-600 mb-1.5">Replace With</label>
                     <input
                       type="text"
                       value={customVal}
                       onChange={(e) => setCustomVal(e.target.value)}
                       placeholder="New value..."
-                      className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+                      className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
                     />
                   </div>
                 </>
@@ -589,24 +589,24 @@ export const DataCleaningPage: React.FC = () => {
         {tab === 'history' && (
           <div className="space-y-3">
             {history.length === 0 ? (
-              <div className="text-center py-8 text-xs text-slate-400">
-                <History className="w-6 h-6 mx-auto mb-2 text-slate-500" />
+              <div className="text-center py-8 text-xs text-stone-600">
+                <History className="w-6 h-6 mx-auto mb-2 text-stone-500" />
                 No cleaning operations recorded yet.
               </div>
             ) : (
               history.map((h) => (
                 <div
                   key={h.id}
-                  className="p-3.5 rounded-lg bg-[#0d1017] border border-[#232a3b] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  className="p-3.5 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div>
-                    <p className="text-sm font-medium text-slate-100">{h.description}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-sm font-medium text-stone-900">{h.description}</p>
+                    <p className="text-xs text-stone-600 mt-0.5">
                       Operation: <span className="font-mono text-blue-400">{h.operation}</span> •{' '}
                       {h.records_affected} records affected
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500">
+                  <span className="text-[11px] font-mono text-stone-500">
                     {new Date(h.timestamp).toLocaleString()}
                   </span>
                 </div>
@@ -617,14 +617,14 @@ export const DataCleaningPage: React.FC = () => {
 
         {/* Preview Affected Records Box */}
         {previewRes && (
-          <div className="mt-4 p-4 rounded-lg bg-[#0d1017] border border-blue-500/30 space-y-3">
+          <div className="mt-4 p-4 rounded-lg bg-[#f2f1ec] border border-blue-500/30 space-y-3">
             <div className="flex items-center justify-between">
               <p className="text-xs font-medium text-blue-300">
                 {previewRes.message} ({previewRes.affected_records} records affected)
               </p>
               <button
                 onClick={() => setPreviewRes(null)}
-                className="text-xs text-slate-400 hover:text-slate-200"
+                className="text-xs text-stone-600 hover:text-stone-800"
               >
                 Dismiss
               </button>
@@ -632,7 +632,7 @@ export const DataCleaningPage: React.FC = () => {
             {previewRes.preview_rows && previewRes.preview_rows.length > 0 && (
               <div className="overflow-x-auto max-h-60">
                 <table className="w-full text-xs text-left">
-                  <thead className="text-slate-400 border-b border-[#232a3b]">
+                  <thead className="text-stone-600 border-b border-[#e4e2dc]">
                     <tr>
                       {Object.keys(previewRes.preview_rows[0]).map((k) => (
                         <th key={k} className="px-2.5 py-1.5 font-medium whitespace-nowrap">
@@ -641,11 +641,11 @@ export const DataCleaningPage: React.FC = () => {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#232a3b]">
+                  <tbody className="divide-y divide-[#e4e2dc]">
                     {previewRes.preview_rows.map((r, i) => (
                       <tr key={i}>
                         {Object.keys(r).map((k) => (
-                          <td key={k} className="px-2.5 py-1.5 font-mono text-slate-300 whitespace-nowrap">
+                          <td key={k} className="px-2.5 py-1.5 font-mono text-stone-700 whitespace-nowrap">
                             {r[k] === null ? 'null' : String(r[k])}
                           </td>
                         ))}

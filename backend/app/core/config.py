@@ -8,7 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    APP_NAME: str = "EDANinja"
+    APP_NAME: str = "Edalysis"
     APP_ENV: str = "development"
     DEBUG: bool = True
     MAX_UPLOAD_SIZE_MB: int = 50

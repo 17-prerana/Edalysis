@@ -9,7 +9,7 @@ from app.core.config import settings
 from app.core.logging import logger
 
 app = FastAPI(
-    title="EDANinja API",
+    title="Edalysis API",
     description="Automated CSV Data Cleaning, Exploratory Data Analysis, Insights, and PDF Reporting API",
     version="1.0.0",
     docs_url="/api/docs",
@@ -41,4 +41,4 @@ app.include_router(router)
 
 @app.get("/")
 def root() -> dict:
-    return {"name": settings.APP_NAME, "tagline": "Master your data.", "docs": "/api/docs"}
+    return {"name": settings.APP_NAME, "tagline": "CSV analysis workspace", "docs": "/api/docs"}

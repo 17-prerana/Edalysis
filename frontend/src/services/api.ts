@@ -18,7 +18,7 @@ const client = axios.create({
   timeout: 60000,
 });
 
-const SESSION_KEY = 'edaninja_session_id';
+const SESSION_KEY = 'edalysis_session_id';
 
 export function getSessionId(): string {
   let sid = localStorage.getItem(SESSION_KEY);

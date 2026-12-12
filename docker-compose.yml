@@ -13,7 +13,7 @@ services:
       - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
       - SAMPLE_DATA_DIR=/app/sample_data
     volumes:
-      - edaninja_tmp:/app/backend/tmp_storage
+      - edalysis_tmp:/app/backend/tmp_storage
 
   frontend:
     image: node:20-alpine
@@ -29,4 +29,4 @@ services:
       - backend
 
 volumes:
-  edaninja_tmp:
+  edalysis_tmp:

@@ -141,7 +141,7 @@ def _add_page_number(canvas, doc) -> None:
     canvas.saveState()
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(colors.HexColor("#64748b"))
-    canvas.drawString(0.65 * inch, 0.45 * inch, "EDANinja — Automated Exploratory Data Analysis Report")
+    canvas.drawString(0.65 * inch, 0.45 * inch, "Edalysis — Automated Exploratory Data Analysis Report")
     canvas.drawRightString(A4[0] - 0.65 * inch, 0.45 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -155,7 +155,7 @@ def generate_pdf_report(ds: DatasetSession) -> bytes:
         rightMargin=0.65 * inch,
         topMargin=0.7 * inch,
         bottomMargin=0.7 * inch,
-        title=f"EDANinja Report - {ds.filename}",
+        title=f"Edalysis Report - {ds.filename}",
     )
 
     styles = getSampleStyleSheet()
@@ -209,8 +209,8 @@ def generate_pdf_report(ds: DatasetSession) -> bytes:
 
     # --- COVER PAGE ---
     story.append(Spacer(1, 1.4 * inch))
-    story.append(Paragraph("EDANinja", title_style))
-    story.append(Paragraph("Master your data. From raw data to meaningful insights.", subtitle_style))
+    story.append(Paragraph("Edalysis", title_style))
+    story.append(Paragraph("CSV analysis report", subtitle_style))
     story.append(Spacer(1, 0.3 * inch))
 
     cover_meta = [
@@ -409,7 +409,7 @@ def generate_pdf_report(ds: DatasetSession) -> bytes:
         Paragraph(
             f"The dataset <b>{ds.filename}</b> achieves an indicative Data Quality Score of <b>{quality.overall_score:.1f}/100</b>. "
             "Before using this data for predictive modeling or executive reporting, review any remaining high-severity insights, "
-            "verify outlier handling decisions against domain knowledge, and export the cleaned CSV from EDANinja.",
+            "verify outlier handling decisions against domain knowledge, and export the cleaned CSV from Edalysis.",
             body_style,
         )
     )

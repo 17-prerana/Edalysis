@@ -33,7 +33,7 @@ type ChartType =
   | 'countplot'
   | 'area';
 
-const COLORS = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#f97316'];
+const COLORS = ['#426b5d', '#789286', '#9a8060', '#a66f5e', '#687b86', '#9a9274', '#806e83'];
 
 export const VisualizationsPage: React.FC = () => {
   const { datasetId, columns, preview, overview } = useDataset();
@@ -105,13 +105,13 @@ export const VisualizationsPage: React.FC = () => {
       canvas.height = svg.clientHeight || 420;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#11151f';
+        ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0);
         const pngUrl = canvas.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = pngUrl;
-        a.download = `edaninja_${chartType}.png`;
+        a.download = `edalysis_${chartType}.png`;
         a.click();
       }
       URL.revokeObjectURL(url);
@@ -133,16 +133,16 @@ export const VisualizationsPage: React.FC = () => {
 
     if (chartType === 'histogram' && dists) {
       const target = dists.numerical.find((d: any) => d.column === xCol);
-      if (!target) return <p className="text-xs text-slate-400 p-8">No histogram data available.</p>;
+      if (!target) return <p className="text-xs text-stone-600 p-8">No histogram data available.</p>;
       return (
         <ResponsiveContainer width="100%" height={360}>
           <BarChart data={target.histogram}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
             <XAxis dataKey="label" stroke="#64748b" fontSize={10} />
             <YAxis stroke="#64748b" fontSize={11} />
-            <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+            <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
             <Legend />
-            <Bar dataKey="count" name={`${xCol} Frequency`} fill="#3b82f6" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="count" name={`${xCol} Frequency`} fill="#426b5d" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       );
@@ -167,12 +167,12 @@ export const VisualizationsPage: React.FC = () => {
         return (
           <ResponsiveContainer width="100%" height={360}>
             <BarChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
               <XAxis dataKey="category" stroke="#64748b" fontSize={11} />
               <YAxis stroke="#64748b" fontSize={11} />
-              <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
               <Legend />
-              <Bar dataKey="value" name={`Mean ${yCol}`} fill="#3b82f6" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" name={`Mean ${yCol}`} fill="#426b5d" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         );
@@ -190,7 +190,7 @@ export const VisualizationsPage: React.FC = () => {
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
               <Legend />
             </PieChart>
           </ResponsiveContainer>
@@ -200,12 +200,12 @@ export const VisualizationsPage: React.FC = () => {
       return (
         <ResponsiveContainer width="100%" height={360}>
           <BarChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
             <XAxis dataKey="category" stroke="#64748b" fontSize={11} />
             <YAxis stroke="#64748b" fontSize={11} />
-            <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+            <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
             <Legend />
-            <Bar dataKey="count" name={`${xCol} Count`} fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="count" name={`${xCol} Count`} fill="#668a7e" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       );
@@ -218,12 +218,12 @@ export const VisualizationsPage: React.FC = () => {
       return (
         <ResponsiveContainer width="100%" height={360}>
           <ScatterChart>
-            <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
             <XAxis type="number" dataKey="x" name={xCol} stroke="#64748b" fontSize={11} />
             <YAxis type="number" dataKey="y" name={yCol} stroke="#64748b" fontSize={11} />
-            <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+            <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
             <Legend />
-            <Scatter name={`${xCol} vs ${yCol}`} data={pts} fill="#3b82f6" />
+            <Scatter name={`${xCol} vs ${yCol}`} data={pts} fill="#426b5d" />
           </ScatterChart>
         </ResponsiveContainer>
       );
@@ -240,12 +240,12 @@ export const VisualizationsPage: React.FC = () => {
         return (
           <ResponsiveContainer width="100%" height={360}>
             <LineChart data={seriesData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
               <XAxis dataKey="x" stroke="#64748b" fontSize={10} />
               <YAxis stroke="#64748b" fontSize={11} />
-              <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
               <Legend />
-              <Line type="monotone" dataKey="y" name={yCol} stroke="#3b82f6" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="y" name={yCol} stroke="#426b5d" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         );
@@ -254,12 +254,12 @@ export const VisualizationsPage: React.FC = () => {
       return (
         <ResponsiveContainer width="100%" height={360}>
           <AreaChart data={seriesData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
             <XAxis dataKey="x" stroke="#64748b" fontSize={10} />
             <YAxis stroke="#64748b" fontSize={11} />
-            <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+            <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
             <Legend />
-            <Area type="monotone" dataKey="y" name={yCol} stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.25} />
+            <Area type="monotone" dataKey="y" name={yCol} stroke="#668a7e" fill="#668a7e" fillOpacity={0.25} />
           </AreaChart>
         </ResponsiveContainer>
       );
@@ -267,7 +267,7 @@ export const VisualizationsPage: React.FC = () => {
 
     if (chartType === 'boxplot' && dists) {
       const target = dists.numerical.find((d: any) => d.column === xCol);
-      if (!target) return <p className="text-xs text-slate-400 p-8">No boxplot data available.</p>;
+      if (!target) return <p className="text-xs text-stone-600 p-8">No boxplot data available.</p>;
       const b = target.boxplot;
       const boxData = [
         { stat: 'Min', value: b.min },
@@ -279,10 +279,10 @@ export const VisualizationsPage: React.FC = () => {
       return (
         <ResponsiveContainer width="100%" height={360}>
           <BarChart data={boxData}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#232a3b" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e4e2dc" />
             <XAxis dataKey="stat" stroke="#64748b" fontSize={11} />
             <YAxis stroke="#64748b" fontSize={11} />
-            <Tooltip contentStyle={{ backgroundColor: '#11151f', borderColor: '#232a3b', fontSize: '12px' }} />
+            <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e4e2dc', fontSize: '12px' }} />
             <Bar dataKey="value" name={`${xCol} Quartiles`} fill="#10b981" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
@@ -291,23 +291,23 @@ export const VisualizationsPage: React.FC = () => {
 
     if (chartType === 'heatmap' && corrs) {
       if (!corrs.columns || corrs.columns.length < 2) {
-        return <p className="text-xs text-slate-400 p-8">Need at least 2 numerical columns for a correlation heatmap.</p>;
+        return <p className="text-xs text-stone-600 p-8">Need at least 2 numerical columns for a correlation heatmap.</p>;
       }
       return (
         <div className="overflow-x-auto py-4">
           <table className="text-xs border-collapse mx-auto">
             <thead>
               <tr>
-                <th className="p-2 text-slate-400" />
+                <th className="p-2 text-stone-600" />
                 {corrs.columns.map((c: string) => (
-                  <th key={c} className="p-2 font-mono text-slate-300">{c}</th>
+                  <th key={c} className="p-2 font-mono text-stone-700">{c}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {corrs.pearson.map((row: any) => (
                 <tr key={row.column}>
-                  <td className="p-2 font-mono text-slate-300">{row.column}</td>
+                  <td className="p-2 font-mono text-stone-700">{row.column}</td>
                   {corrs.columns.map((c: string) => {
                     const val = row[c];
                     const bg =
@@ -319,9 +319,9 @@ export const VisualizationsPage: React.FC = () => {
                         ? 'bg-rose-600/60 text-white'
                         : val <= -0.3
                         ? 'bg-rose-500/25 text-rose-200'
-                        : 'bg-[#161b26] text-slate-300';
+                        : 'bg-[#f4f3ef] text-stone-700';
                     return (
-                      <td key={c} className={`p-3 text-center font-mono border border-[#090b10] ${bg}`}>
+                      <td key={c} className={`p-3 text-center font-mono border border-[#f7f6f2] ${bg}`}>
                         {val !== null && val !== undefined ? Number(val).toFixed(2) : '-'}
                       </td>
                     );
@@ -341,8 +341,8 @@ export const VisualizationsPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-100">Visualization Studio</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-xl font-semibold text-stone-900">Visualization Studio</h1>
+          <p className="text-sm text-stone-600">
             Interactive charts with smart type recommendations and PNG export.
           </p>
         </div>
@@ -357,11 +357,11 @@ export const VisualizationsPage: React.FC = () => {
       {/* Controls */}
       <div className="panel-card p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">Chart Type</label>
+          <label className="block text-xs text-stone-600 mb-1.5">Chart Type</label>
           <select
             value={chartType}
             onChange={(e) => setChartType(e.target.value as ChartType)}
-            className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+            className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
           >
             <option value="histogram">Histogram</option>
             <option value="bar">Bar Chart</option>
@@ -376,11 +376,11 @@ export const VisualizationsPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">X-Axis / Primary Column</label>
+          <label className="block text-xs text-stone-600 mb-1.5">X-Axis / Primary Column</label>
           <select
             value={xCol}
             onChange={(e) => setXCol(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+            className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
           >
             {columns.map((c) => (
               <option key={c.name} value={c.name}>
@@ -391,11 +391,11 @@ export const VisualizationsPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">Y-Axis Column (when applicable)</label>
+          <label className="block text-xs text-stone-600 mb-1.5">Y-Axis Column (when applicable)</label>
           <select
             value={yCol}
             onChange={(e) => setYCol(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-[#0d1017] border border-[#232a3b] text-sm text-slate-100"
+            className="w-full px-3 py-2 rounded-lg bg-[#f2f1ec] border border-[#e4e2dc] text-sm text-stone-900"
           >
             {columns.map((c) => (
               <option key={c.name} value={c.name}>
@@ -409,7 +409,7 @@ export const VisualizationsPage: React.FC = () => {
       {/* Recommended Chart Pills */}
       {recommended.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="inline-flex items-center gap-1 text-slate-400">
+          <span className="inline-flex items-center gap-1 text-stone-600">
             <Sparkles className="w-3.5 h-3.5 text-violet-400" />
             Recommended for selection:
           </span>
@@ -420,7 +420,7 @@ export const VisualizationsPage: React.FC = () => {
               className={`px-2.5 py-1 rounded-md capitalize transition-colors ${
                 chartType === rec
                   ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40'
-                  : 'bg-[#11151f] text-slate-400 hover:text-slate-200 border border-[#232a3b]'
+                  : 'bg-[#ffffff] text-stone-600 hover:text-stone-800 border border-[#e4e2dc]'
               }`}
             >
               {rec}

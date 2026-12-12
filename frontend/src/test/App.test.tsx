@@ -124,7 +124,7 @@ vi.mock('../services/api', () => ({
   },
 }));
 
-describe('EDANinja Application', () => {
+describe('Edalysis Application', () => {
   beforeEach(() => {
     localStorage.clear();
     window.history.pushState({}, '', '/');
