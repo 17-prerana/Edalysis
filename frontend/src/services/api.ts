@@ -11,7 +11,7 @@ import type {
   SampleDatasetInfo,
 } from '../types/dataset';
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = import.meta.env.VITE_API_URL || import.meta.env.BACKEND_URL || '';
 
 const client = axios.create({
   baseURL: `${API_BASE}/api`,
