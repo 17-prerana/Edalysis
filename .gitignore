@@ -15,6 +15,7 @@ htmlcov/
 node_modules/
 frontend/dist/
 frontend/.vite/
+frontend/tsconfig.tsbuildinfo
 *.local
 
 # Environment & Secrets
