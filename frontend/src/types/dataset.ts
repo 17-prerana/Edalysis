@@ -124,6 +124,13 @@ export interface InsightItem {
   recommendation: string;
 }
 
+export interface AIInsightResponse {
+  dataset_id: string;
+  insights: string;
+  model: string;
+  available: boolean;
+}
+
 export interface PreviewResponse {
   total_rows: number;
   total_columns: number;

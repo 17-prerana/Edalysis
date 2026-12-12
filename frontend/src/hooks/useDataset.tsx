@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api } from '../services/api';
 import type {
+  AIInsightResponse,
   ColumnProfile,
   DataQualityScore,
   DatasetOverview,
@@ -15,6 +16,8 @@ interface DatasetContextValue {
   columns: ColumnProfile[];
   preview: PreviewResponse | null;
   insights: InsightItem[];
+  aiInsights: AIInsightResponse | null;
+  aiInsightsLoading: boolean;
   loading: boolean;
   error: string | null;
   uploadProgress: number;
@@ -22,6 +25,7 @@ interface DatasetContextValue {
   uploadFile: (file: File) => Promise<void>;
   loadSample: (sampleId: string) => Promise<void>;
   refreshDataset: (idOverride?: string) => Promise<void>;
+  fetchAIInsights: () => Promise<void>;
   clearDataset: () => Promise<void>;
 }
 
@@ -37,6 +41,8 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [columns, setColumns] = useState<ColumnProfile[]>([]);
   const [preview, setPreview] = useState<PreviewResponse | null>(null);
   const [insights, setInsights] = useState<InsightItem[]>([]);
+  const [aiInsights, setAIInsights] = useState<AIInsightResponse | null>(null);
+  const [aiInsightsLoading, setAIInsightsLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -60,6 +66,13 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setColumns(cols);
         setPreview(prev);
         setInsights(ins);
+        // AI insights are best-effort (requires GEMINI_API_KEY on backend)
+        try {
+          const ai = await api.getAIInsights(targetId);
+          setAIInsights(ai);
+        } catch {
+          setAIInsights(null);
+        }
       } catch (err: any) {
         const msg = err?.response?.data?.detail || err?.message || 'Failed to load dataset.';
         setError(msg);
@@ -117,6 +130,22 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
   };
 
+  const fetchAIInsights = useCallback(async () => {
+    const targetId = datasetId;
+    if (!targetId) return;
+    setAIInsightsLoading(true);
+    try {
+      const ai = await api.getAIInsights(targetId);
+      setAIInsights(ai);
+    } catch (err: any) {
+      const msg = err?.response?.data?.detail || err?.message || 'Failed to fetch AI insights.';
+      setError(msg);
+      setAIInsights(null);
+    } finally {
+      setAIInsightsLoading(false);
+    }
+  }, [datasetId]);
+
   const clearDataset = async () => {
     if (datasetId) {
       try {
@@ -132,6 +161,7 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setColumns([]);
     setPreview(null);
     setInsights([]);
+    setAIInsights(null);
     setError(null);
   };
 
@@ -144,6 +174,8 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
         columns,
         preview,
         insights,
+        aiInsights,
+        aiInsightsLoading,
         loading,
         error,
         uploadProgress,
@@ -151,6 +183,7 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
         uploadFile,
         loadSample,
         refreshDataset,
+        fetchAIInsights,
         clearDataset,
       }}
     >

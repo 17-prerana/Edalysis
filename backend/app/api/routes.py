@@ -26,6 +26,7 @@ from app.services.eda import (
     compute_distributions,
     compute_outliers,
 )
+from app.services.gemini_service import gemini_service
 from app.services.insights import generate_insights
 from app.services.profiler import build_overview, compute_quality_score, profile_columns
 from app.services.report_generator import generate_pdf_report
@@ -288,6 +289,26 @@ def get_insights(
     ds = storage_manager.get_dataset(dataset_id, x_session_id)
     items = generate_insights(ds.current_df)
     return {"insights": [i.model_dump() for i in items]}
+
+
+@router.get("/dataset/{dataset_id}/ai-insights")
+def get_ai_insights(
+    dataset_id: str,
+    x_session_id: Optional[str] = Header(default=None, alias="X-Session-Id"),
+) -> Dict[str, Any]:
+    """AI-powered insights via Google Gemini.
+
+    The API key never leaves the backend. Pandas computes the real stats;
+    Gemini interprets them.
+    """
+    ds = storage_manager.get_dataset(dataset_id, x_session_id)
+    insights = gemini_service.generate_insights(ds.current_df, ds)
+    return {
+        "dataset_id": dataset_id,
+        "insights": insights,
+        "model": "gemini-1.5-flash",
+        "available": gemini_service.is_available(),
+    }
 
 
 @router.post("/dataset/{dataset_id}/report")

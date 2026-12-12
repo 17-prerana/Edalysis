@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type {
+  AIInsightResponse,
   CleaningResponse,
   ColumnProfile,
   DataQualityScore,
@@ -141,6 +142,11 @@ export const api = {
   async getInsights(datasetId: string): Promise<InsightItem[]> {
     const res = await client.get(`/dataset/${datasetId}/insights`);
     return res.data.insights;
+  },
+
+  async getAIInsights(datasetId: string): Promise<AIInsightResponse> {
+    const res = await client.get(`/dataset/${datasetId}/ai-insights`);
+    return res.data;
   },
 
   async downloadReportPdf(datasetId: string): Promise<Blob> {
