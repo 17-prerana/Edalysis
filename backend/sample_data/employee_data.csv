@@ -1,0 +1,32 @@
+employee_id,full_name,department,role,hire_date,years_experience,salary_usd,performance_score,remote_work,city
+E101,Sarah Connor,Engineering,Senior Engineer,2020-03-15,7,135000,4.6,Yes,San Francisco
+E102,John Wick,Security,Lead Specialist,2019-07-01,9,118000,4.8,No,New York
+E103,Ellen Ripley,engineering,Staff Engineer,2018-11-20,11,152000,4.9,Yes,Seattle
+E104,Marty McFly,Marketing,Growth Analyst,2022-05-10,3,78000,3.9,Yes,Austin
+E105,Bruce Wayne,Executive,VP Strategy,2017-01-12,15,480000,4.7,No,Gotham
+E106,Clark Kent,Editorial,Senior Writer,2021-02-14,5,82000,4.2,Yes,Chicago
+E107,Peter Parker,Engineering,Junior Engineer,2023-08-01,1,72000,4.1,Yes,New York
+E108,Natasha Romanoff,Security,Security Architect,2019-04-22,8,142000,4.8,No,Washington DC
+E109,Tony Stark,Engineering,Principal Architect,2016-06-30,14,195000,4.9,Yes,San Francisco
+E110,Wanda Maximoff,Data Science,ML Engineer,2021-09-15,4,,4.5,Yes,Boston
+E110,Wanda Maximoff,Data Science,ML Engineer,2021-09-15,4,,4.5,Yes,Boston
+E111,Vision Jarvis,data science,Data Scientist,2020-12-01,6,138000,4.7,Yes,Boston
+E112,Sam Wilson,Operations,Operations Manager,2020-02-18,6,96000,4.3,No,Atlanta
+E113,Bucky Barnes,Operations,Logistics Lead,2021-06-11,5,89000,4.0,No,Chicago
+E114,Carol Danvers,Engineering,Engineering Manager,2018-03-05,10,168000,4.8,Yes,Seattle
+E115,Scott Lang,Marketing,Content Strategist,2022-09-19,2,71000,3.8,Yes,San Francisco
+E116,Hope Van Dyne,Product,Product Manager,2020-08-25,6,132000,4.5,Yes,San Francisco
+E117,Stephen Strange,Data Science,Research Lead,2019-01-14,9,162000,4.7,Yes,New York
+E118,TChalla Udaku,Executive,Director of Ops,2018-05-30,12,185000,4.9,No,Atlanta
+E119,Shuri Udaku,Engineering,Hardware Engineer,2022-01-10,3,115000,4.8,No,Atlanta
+E120,Loki Laufeyson,Marketing,Brand Manager,2021-10-04,5,94000,,Yes,New York
+E121,Thor Odinson,Operations,Regional Lead,2019-11-11,8,108000,4.2,No,Austin
+E122,Jane Foster,Data Science,Senior Scientist,2020-04-07,7,146000,4.6,Yes,Boston
+E123,Matt Murdock,Legal,Compliance Counsel,2018-09-17,10,154000,4.5,No,New York
+E124,Jessica Jones,Security,Investigator,2021-03-29,4,88000,4.1,No,New York
+E125,Luke Cage,Operations,Site Lead,2020-07-13,6,92000,4.3,No,New York
+E126,Danny Rand,Product,Associate PM,2023-02-01,2,86000,3.9,Yes,Chicago
+E127,Peggy Carter,Executive,Chief of Staff,2017-08-21,13,178000,4.9,No,Washington DC
+E128,Howard Stark,Engineering,Distinguished Eng,2015-05-01,18,210000,4.8,No,San Francisco
+E129,Maria Hill,Operations,Program Director,2019-10-14,9,129000,4.6,No,Washington DC
+E130,Nick Fury,Executive,VP Operations,2016-02-02,16,205000,4.8,No,Washington DC

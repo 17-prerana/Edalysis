@@ -78,9 +78,18 @@ def load_sample_dataset(
 
     sample_path = Path(settings.SAMPLE_DATA_DIR) / match["filename"]
     if not sample_path.exists():
-        raise HTTPException(status_code=404, detail="Sample dataset file is missing on server.")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Sample dataset file not found at {sample_path}. Ensure sample_data is deployed with the backend service.",
+        )
 
-    raw_bytes = sample_path.read_bytes()
+    try:
+        raw_bytes = sample_path.read_bytes()
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to read sample dataset: {str(exc)}",
+        )
     df, encoding, delimiter = parse_csv_bytes(raw_bytes, match["filename"])
     ds = storage_manager.create_dataset(
         df=df,
@@ -107,6 +116,20 @@ async def upload_dataset(
     file: UploadFile = File(...),
     x_session_id: Optional[str] = Header(default=None, alias="X-Session-Id"),
 ) -> DatasetUploadResponse:
+    # Check file size before processing (Vercel serverless has ~4-6 MB request limit)
+    max_bytes = settings.max_upload_bytes
+    file.file.seek(0, 2)
+    file_size = file.file.tell()
+    file.file.seek(0)
+    if file_size > max_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail=(
+                f"File too large: {file_size / 1024 / 1024:.1f} MB. "
+                f"Vercel serverless functions accept requests up to ~6 MB. "
+                f"Please use a smaller CSV (under 5 MB) or upload via local development."
+            ),
+        )
     df, safe_name, encoding, delimiter, raw_bytes = await load_uploaded_csv(file)
     ds = storage_manager.create_dataset(
         df=df,
