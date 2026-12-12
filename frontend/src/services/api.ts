@@ -11,11 +11,24 @@ import type {
   SampleDatasetInfo,
 } from '../types/dataset';
 
-const API_BASE = import.meta.env.VITE_API_URL || import.meta.env.BACKEND_URL || '';
+const configuredApiBase = import.meta.env.VITE_API_URL || import.meta.env.BACKEND_URL;
+const API_BASE = (configuredApiBase || (import.meta.env.PROD ? 'https://edalysis.onrender.com' : ''))
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
 
 const client = axios.create({
   baseURL: `${API_BASE}/api`,
   timeout: 60000,
+});
+
+client.interceptors.response.use((response) => {
+  const contentType = String(response.headers['content-type'] || '');
+  if (contentType.includes('text/html')) {
+    throw new Error(
+      'The API returned the frontend page instead of data. Check VITE_API_URL and redeploy the frontend.'
+    );
+  }
+  return response;
 });
 
 const SESSION_KEY = 'edalysis_session_id';
@@ -42,6 +55,9 @@ export const api = {
 
   async loadSample(sampleId: string): Promise<DatasetUploadResponse> {
     const res = await client.post('/samples/' + encodeURIComponent(sampleId) + '/load');
+    if (!res.data || typeof res.data.dataset_id !== 'string') {
+      throw new Error('The API did not return a dataset ID. Check the backend URL and try again.');
+    }
     if (res.data.session_id) {
       localStorage.setItem(SESSION_KEY, res.data.session_id);
     }
@@ -62,6 +78,9 @@ export const api = {
         }
       },
     });
+    if (!res.data || typeof res.data.dataset_id !== 'string') {
+      throw new Error('The API did not return a dataset ID. Check the backend URL and try again.');
+    }
     if (res.data.session_id) {
       localStorage.setItem(SESSION_KEY, res.data.session_id);
     }

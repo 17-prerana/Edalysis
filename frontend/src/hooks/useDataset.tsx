@@ -32,9 +32,18 @@ interface DatasetContextValue {
 const DatasetContext = createContext<DatasetContextValue | undefined>(undefined);
 const DATASET_STORAGE_KEY = 'edalysis_dataset_id';
 
+function getStoredDatasetId(): string | null {
+  const id = localStorage.getItem(DATASET_STORAGE_KEY);
+  if (id === 'undefined' || id === 'null') {
+    localStorage.removeItem(DATASET_STORAGE_KEY);
+    return null;
+  }
+  return id;
+}
+
 export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [datasetId, setDatasetId] = useState<string | null>(() =>
-    localStorage.getItem(DATASET_STORAGE_KEY)
+    getStoredDatasetId()
   );
   const [overview, setOverview] = useState<DatasetOverview | null>(null);
   const [quality, setQuality] = useState<DataQualityScore | null>(null);
@@ -76,10 +85,14 @@ export const DatasetProvider: React.FC<{ children: React.ReactNode }> = ({ child
       } catch (err: any) {
         const msg = err?.response?.data?.detail || err?.message || 'Failed to load dataset.';
         setError(msg);
-        if (err?.response?.status === 404 || err?.response?.status === 403) {
+        if (err?.response?.status === 400 || err?.response?.status === 403 || err?.response?.status === 404) {
           localStorage.removeItem(DATASET_STORAGE_KEY);
           setDatasetId(null);
           setOverview(null);
+          setQuality(null);
+          setColumns([]);
+          setPreview(null);
+          setInsights([]);
         }
       } finally {
         setLoading(false);
