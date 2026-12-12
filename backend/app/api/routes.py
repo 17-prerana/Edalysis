@@ -116,21 +116,14 @@ async def upload_dataset(
     file: UploadFile = File(...),
     x_session_id: Optional[str] = Header(default=None, alias="X-Session-Id"),
 ) -> DatasetUploadResponse:
-    # Check file size before processing (Vercel serverless has ~4-6 MB request limit)
-    max_bytes = settings.max_upload_bytes
-    file.file.seek(0, 2)
-    file_size = file.file.tell()
-    file.file.seek(0)
-    if file_size > max_bytes:
+    try:
+        df, safe_name, encoding, delimiter, raw_bytes = await load_uploaded_csv(file)
+    except Exception as exc:
         raise HTTPException(
-            status_code=413,
-            detail=(
-                f"File too large: {file_size / 1024 / 1024:.1f} MB. "
-                f"Vercel serverless functions accept requests up to ~6 MB. "
-                f"Please use a smaller CSV (under 5 MB) or upload via local development."
-            ),
+            status_code=400,
+            detail=f"Failed to parse uploaded CSV: {str(exc)}",
         )
-    df, safe_name, encoding, delimiter, raw_bytes = await load_uploaded_csv(file)
+
     ds = storage_manager.create_dataset(
         df=df,
         filename=safe_name,
