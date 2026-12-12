@@ -9,7 +9,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -86,7 +85,16 @@ def _make_chart_correlation(df: pd.DataFrame) -> io.BytesIO:
         ax.axis("off")
     else:
         corr = df[num_cols].apply(pd.to_numeric, errors="coerce").corr()
-        sns.heatmap(corr, annot=len(num_cols) <= 8, fmt=".2f", cmap="coolwarm", center=0, ax=ax, cbar_kws={"shrink": 0.8})
+        im = ax.imshow(corr, cmap="coolwarm", vmin=-1, vmax=1, aspect="auto")
+        ax.set_xticks(range(len(num_cols)))
+        ax.set_yticks(range(len(num_cols)))
+        ax.set_xticklabels([str(c)[:12] for c in num_cols], rotation=35, ha="right", fontsize=7)
+        ax.set_yticklabels([str(c)[:12] for c in num_cols], fontsize=7)
+        if len(num_cols) <= 8:
+            for i in range(len(num_cols)):
+                for j in range(len(num_cols)):
+                    ax.text(j, i, f"{corr.iloc[i, j]:.2f}", ha="center", va="center", fontsize=6, color="black")
+        fig.colorbar(im, ax=ax, shrink=0.8)
         ax.set_title("Pearson Correlation Heatmap", fontsize=11, fontweight="bold", color="#0f172a")
         plt.xticks(rotation=35, ha="right", fontsize=8)
         plt.yticks(fontsize=8)
